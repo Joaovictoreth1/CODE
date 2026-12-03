@@ -1,37 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Login Simples</title>
-</head>
-<body>
-  <h2>Login</h2>
-  
-  <form onsubmit="return verificarLogin()">
-    <label for="usuario">Usuário:</label><br>
-    <input type="text" id="usuario" name="usuario"><br><br>
-    
-    <label for="senha">Senha:</label><br>
-    <input type="password" id="senha" name="senha"><br><br>
-    
-    <input type="submit" value="Entrar">
-  </form>
+# Exercícios HTML
 
-  <p id="mensagem"></p>
+- [Login de demonstração](login-demo.html): formulário local para estudar
+  eventos e validação no navegador. Não oferece segurança, autenticação
+  real ou armazenamento de contas.
+- [NeuroCore AI](teste1.html): rascunho que reúne seis documentos HTML.
+  A folha de estilos e as páginas apontadas pela navegação não estão
+  presentes no repositório.
 
-  <script>
-    function verificarLogin() {
-      const usuario = document.getElementById("usuario").value;
-      const senha = document.getElementById("senha").value;
-
-      if (usuario === "admin" && senha === "1234") {
-        document.getElementById("mensagem").textContent = "Login bem-sucedido!";
-        return false; // impede o formulário de "enviar"
-      } else {
-        document.getElementById("mensagem").textContent = "Usuário ou senha incorretos.";
-        return false; // impede o formulário de "enviar"
-      }
-    }
-  </script>
-</body>
-</html>
+Sirva a partir da raiz com `python3 -m http.server 8000 --bind 127.0.0.1`
+e abra <http://127.0.0.1:8000/login-demo.html>. Use apenas dados fictícios.
