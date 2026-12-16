@@ -213,6 +213,15 @@ test('a required selector must start with the empty option, not end with it', as
   await expect(page.locator('[data-check=empty] strong')).toHaveText('Revise');
 });
 
+test('the index requires two distinct destinations even when both links are valid', async ({ page }) => {
+  await page.goto(exercise('navegacao'));
+  const solution = lessonById('navegacao').solution;
+  await markup(page).fill(solution.replace('href="#mapa"', 'href="#hor%61rios"'));
+  await check(page);
+  await expect(page.locator('[data-check=links] strong')).toHaveText('Atende');
+  await expect(page.locator('[data-check=targets] strong')).toHaveText('Revise');
+});
+
 test('field constraints can be explored in the preview without any form submission', async ({ page }) => {
   const lesson = lessonById('validacao');
   await page.goto(exercise(lesson.id));

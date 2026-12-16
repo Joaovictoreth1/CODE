@@ -34,10 +34,14 @@ const methods = {
         && (!label.hasAttribute('for') || ids.indexOf(field.id) === ids.lastIndexOf(field.id)),
     ));
   },
-  fragments: (document) => {
+  fragments: (document, check) => {
     const ids = new Set([...document.querySelectorAll('[id]')].map((element) => element.id));
     const links = [...document.querySelectorAll('a[href^="#"]')];
-    return links.length > 0 && links.every((link) => ids.has(fragmentId(link.getAttribute('href'))));
+    const target = (link) => fragmentId(link.getAttribute('href'));
+    if (!links.length || !links.every((link) => ids.has(target(link)))) return false;
+    if (!check.minimum) return true;
+    const relevant = check.selector ? links.filter((link) => link.matches(check.selector)) : links;
+    return new Set(relevant.map(target)).size >= check.minimum;
   },
   'heading-order': (document) => {
     const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')];

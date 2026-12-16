@@ -116,7 +116,7 @@ export const LESSONS = [
 </section>`,
     criteria: [
       { id: 'links', rule: 'count', selector: "nav a[href^='#']", label: "A navegação tem pelo menos dois links internos.", minimum: 2 },
-      { id: 'targets', rule: 'fragments', label: "Cada fragmento usado tem um destino no documento." },
+      { id: 'targets', rule: 'fragments', selector: 'nav a', minimum: 2, label: "Os links do índice chegam a pelo menos dois destinos distintos." },
       { id: 'ids', rule: 'unique-ids', label: "Os ids não estão vazios ou repetidos." },
     ],
   },
