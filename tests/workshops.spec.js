@@ -196,10 +196,10 @@ test('explicit labels reject ambiguous IDs and still accept an implicitly labele
   await page.goto(exercise('contato'));
   const solution = lessonById('contato').solution;
   const associated = page.locator('[data-check=labels] strong');
-  await markup(page).fill(solution.replace('</form>', '<span id="nome"></span></form>'));
+  await markup(page).fill(solution.replace('</form>', '<span id="contato"></span></form>'));
   await check(page);
   await expect(associated).toHaveText('Revise');
-  await markup(page).fill(solution.replace(/<label for="nome">([^<]+)<\/label>\s*(<input[^>]+>)/, '<label>$1 $2</label>'));
+  await markup(page).fill(solution.replace(/<label for="contato">([^<]+)<\/label>\s*(<input[^>]+>)/, '<label>$1 $2</label>'));
   await check(page);
   await expect(associated).toHaveText('Atende');
 });
