@@ -16,7 +16,7 @@ const restore = byId('restore-dialog');
 const notes = new Map([...root.querySelectorAll('[data-check]')].map((row) => [row.dataset.check, row.querySelector('[data-result]')]));
 const frame = document.createElement('iframe');
 frame.title = 'Prévia isolada: ' + lesson.title;
-frame.setAttribute('sandbox', '');
+frame.setAttribute('sandbox', 'allow-forms');
 frame.referrerPolicy = 'no-referrer';
 let previewUrl;
 let solved = notebook.get(lesson.id)?.solved ?? false;

@@ -175,10 +175,19 @@ test('field constraints can be explored in the preview without any form submissi
   await check(page);
   const sample = preview(page);
   const amount = sample.getByRole('spinbutton', { name: 'Quantidade (1 a 8)' });
+  const submit = sample.getByRole('button', { name: 'Verificar exemplo' });
+  await submit.click();
+  await expect(amount).toBeFocused();
+  expect(await amount.evaluate((input) => input.validity.valueMissing)).toBe(true);
   await amount.fill('0');
   expect(await amount.evaluate((input) => input.validity.rangeUnderflow)).toBe(true);
   await amount.fill('8');
   expect(await amount.evaluate((input) => input.validity.valid)).toBe(true);
+  const inner = page.frames().find((frame) => frame.parentFrame() === page.mainFrame());
+  const url = inner.url();
+  await submit.click();
+  expect(inner.url()).toBe(url);
+  await expect(amount).toHaveValue('8');
   const note = sample.getByLabel('Nota de até 120 caracteres');
   await expect(note).toHaveAttribute('maxlength', '120');
   await expect(page.locator('#editor-status')).toContainText('3 de 3');
@@ -206,6 +215,6 @@ test('unsafe editor constructs are not executed or sent over the network', async
   await expect(sample.locator('a')).not.toHaveAttribute('href');
   await expect(sample.locator('form')).not.toHaveAttribute('action');
   await expect(sample.getByRole('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
-  await expect(page.locator('#preview iframe')).toHaveAttribute('sandbox', '');
+  await expect(page.locator('#preview iframe')).toHaveAttribute('sandbox', 'allow-forms');
   expect(addresses.some((url) => url.includes('example.test'))).toBe(false);
 });
