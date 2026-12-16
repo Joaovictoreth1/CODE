@@ -50,6 +50,17 @@ test('draft restoration, progress filters and back navigation survive a page rel
   await expect(page.locator('.lesson-card:visible').getByRole('heading')).toHaveText('Campos com rótulos');
 });
 
+test('checking untouched starter code does not add a draft to the catalog', async ({ page }) => {
+  await page.goto(exercise('texto'));
+  const starter = lessonById('texto').initial;
+  await check(page);
+  await expect(page.locator('#draft-status')).toHaveText('Nenhuma alteração para guardar.');
+  await markup(page).fill('<p>Uma edição.</p>');
+  await markup(page).fill(starter);
+  await page.goto(root + '?status=draft');
+  await expect(page.locator('.lesson-card:visible')).toHaveCount(0);
+});
+
 test('accent-insensitive filters combine and no-match states explain how to recover', async ({ page }) => {
   await page.goto(root + '#trilhas');
   const form = page.getByRole('search', { name: 'Oficinas' });

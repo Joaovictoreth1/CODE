@@ -25,6 +25,15 @@ function storageNote(kept) {
   draftStatus.textContent = kept ? 'Rascunho guardado neste navegador.' : 'Armazenamento indisponível. O rascunho vale só nesta página.';
 }
 
+function saveDraft() {
+  if (editor.value === lesson.initial && !solved) {
+    if (notebook.get(lesson.id) && !notebook.remove(lesson.id)) storageNote(false);
+    else draftStatus.textContent = 'Nenhuma alteração para guardar.';
+    return;
+  }
+  storageNote(notebook.put(lesson.id, editor.value, solved));
+}
+
 function clearResults() {
   for (const note of notes.values()) {
     note.hidden = true;
@@ -57,7 +66,7 @@ function update({ check = false, announce = true } = {}) {
   }
   const count = results.filter(({ passed }) => passed).length;
   solved = count === results.length;
-  storageNote(notebook.put(lesson.id, editor.value, solved));
+  saveDraft();
   status.textContent = count + ' de ' + results.length + ' critérios atendidos. ' +
     (solved ? 'Oficina verificada.' : 'Veja os itens marcados com Revise.');
 }
@@ -65,7 +74,7 @@ function update({ check = false, announce = true } = {}) {
 editor.value = notebook.get(lesson.id)?.source ?? lesson.initial;
 editor.addEventListener('input', () => {
   solved = false;
-  storageNote(notebook.put(lesson.id, editor.value, solved));
+  saveDraft();
   clearResults();
   status.textContent = 'Prévia desatualizada. Atualize ou confira as regras.';
 });
@@ -104,7 +113,7 @@ byId('download').addEventListener('click', () => {
 });
 
 byId('reset').addEventListener('click', () => {
-  if (editor.value === lesson.initial && !solved) return;
+  if (editor.value === lesson.initial && !notebook.get(lesson.id)) return;
   restore.returnValue = '';
   restore.showModal();
 });
@@ -112,7 +121,7 @@ restore.addEventListener('close', () => {
   if (restore.returnValue !== 'restore') return;
   editor.value = lesson.initial;
   solved = false;
-  storageNote(notebook.remove(lesson.id));
+  saveDraft();
   clearResults();
   update({ announce: false });
   editor.focus();
