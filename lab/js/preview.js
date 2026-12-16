@@ -1,4 +1,5 @@
 import { maxSource } from './state.js';
+import { fragmentId } from './fragments.js';
 
 const visibleTags = new Set((
   'a abbr article aside b blockquote br button caption cite code dd del details div dl dt em fieldset figcaption figure ' +
@@ -39,7 +40,7 @@ function safeChildren(source, target, destination, level) {
     if (child.localName === 'img') element.setAttribute('src', picture);
     for (const { name, value } of child.attributes) {
       if (attributes.has(name)) element.setAttribute(name, value);
-      else if (name === 'href' && child.localName === 'a' && /^#[\w-]+$/.test(value)) {
+      else if (name === 'href' && child.localName === 'a' && fragmentId(value)) {
         element.setAttribute(name, value);
       }
     }

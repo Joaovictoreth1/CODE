@@ -179,6 +179,19 @@ test('a fragment link stays inside the preview document and scrolls to its desti
   expect(inner.url()).toMatch(/^blob:.*#mapa$/);
 });
 
+test('Unicode fragment IDs work in grading and navigation, raw or percent-encoded', async ({ page }) => {
+  await page.goto(exercise('navegacao'));
+  await markup(page).fill('<nav><a href="#horários">Horários</a><a href="#endere%C3%A7o">Endereço</a></nav>' +
+    '<p>Espaço</p>'.repeat(32) + '<section id="horários">Agenda</section><section id="endereço">Local</section>');
+  await check(page);
+  await expect(page.locator('[data-check=targets] strong')).toHaveText('Atende');
+  const sample = preview(page);
+  await sample.getByRole('link', { name: 'Horários' }).click();
+  await expect(sample.locator('[id="horários"]')).toBeInViewport();
+  await sample.getByRole('link', { name: 'Endereço' }).click();
+  await expect(sample.locator('[id="endereço"]')).toBeInViewport();
+});
+
 test('field constraints can be explored in the preview without any form submission', async ({ page }) => {
   const lesson = lessonById('validacao');
   await page.goto(exercise(lesson.id));

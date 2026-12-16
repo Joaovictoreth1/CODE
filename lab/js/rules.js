@@ -1,3 +1,5 @@
+import { fragmentId } from './fragments.js';
+
 export const RULE_KEYS = new Set(['present', 'count', 'text', 'attribute', 'unique-ids', 'label', 'fragments', 'heading-order', 'table-headers']);
 
 function count(document, check) {
@@ -33,7 +35,7 @@ const methods = {
   fragments: (document) => {
     const ids = new Set([...document.querySelectorAll('[id]')].map((element) => element.id));
     const links = [...document.querySelectorAll('a[href^="#"]')];
-    return links.length > 0 && links.every((link) => ids.has(link.getAttribute('href').slice(1)));
+    return links.length > 0 && links.every((link) => ids.has(fragmentId(link.getAttribute('href'))));
   },
   'heading-order': (document) => {
     const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')];
