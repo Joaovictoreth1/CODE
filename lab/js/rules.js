@@ -28,8 +28,10 @@ const methods = {
   label: (document, check) => {
     const labels = [...document.querySelectorAll('label')];
     const fields = [...document.querySelectorAll(check.selector)];
+    const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
     return fields.length > 0 && fields.every((field) => labels.some((label) =>
-      hasText(label) && ((field.id && label.htmlFor === field.id) || (!label.htmlFor && label.contains(field))),
+      hasText(label) && label.control === field
+        && (!label.hasAttribute('for') || ids.indexOf(field.id) === ids.lastIndexOf(field.id)),
     ));
   },
   fragments: (document) => {

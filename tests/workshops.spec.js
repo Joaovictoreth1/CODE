@@ -192,6 +192,18 @@ test('Unicode fragment IDs work in grading and navigation, raw or percent-encode
   await expect(sample.locator('[id="endereço"]')).toBeInViewport();
 });
 
+test('explicit labels reject ambiguous IDs and still accept an implicitly labeled field', async ({ page }) => {
+  await page.goto(exercise('contato'));
+  const solution = lessonById('contato').solution;
+  const associated = page.locator('[data-check=labels] strong');
+  await markup(page).fill(solution.replace('</form>', '<span id="nome"></span></form>'));
+  await check(page);
+  await expect(associated).toHaveText('Revise');
+  await markup(page).fill(solution.replace(/<label for="nome">([^<]+)<\/label>\s*(<input[^>]+>)/, '<label>$1 $2</label>'));
+  await check(page);
+  await expect(associated).toHaveText('Atende');
+});
+
 test('field constraints can be explored in the preview without any form submission', async ({ page }) => {
   const lesson = lessonById('validacao');
   await page.goto(exercise(lesson.id));
