@@ -216,6 +216,7 @@ export function legacy() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exercícios HTML — CODE</title>
   <link rel="stylesheet" href="./lab/css/base.css">
+  <script>location.replace('./' + location.search + location.hash);</script>
 </head>
 <body>
   <main class="shell moved">

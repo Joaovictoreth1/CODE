@@ -1,7 +1,7 @@
 # CODE — Laboratório de HTML
 
 Uma coleção de oficinas para praticar HTML semântico com exemplos locais.
-A antiga entrada `teste1.html` explica a mudança e leva ao laboratório.
+A antiga entrada `teste1.html` redireciona ao laboratório e mantém um link sem JavaScript.
 O [login didático](login-demo.html) original permanece separado e inalterado:
 não tem servidor, não autentica e não deve receber credenciais reais.
 

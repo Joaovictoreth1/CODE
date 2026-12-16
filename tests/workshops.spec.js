@@ -143,13 +143,24 @@ test('copy and download round-trip the draft without inserting markup into the p
 });
 
 test('historical links resolve from the project prefix and login remains an isolated example', async ({ page }) => {
-  await page.goto(root + 'teste1.html');
-  await expect(page.getByRole('heading', { name: /mudaram de lugar/ })).toBeVisible();
-  await page.getByRole('link', { name: 'Abrir laboratório de HTML' }).click();
-  await expect(page).toHaveURL(/\/CODE\/$/);
+  await page.goto(root + 'teste1.html?group=Fundamentos#trilhas');
+  await expect(page).toHaveURL(/\/CODE\/\?group=Fundamentos#trilhas$/);
   await page.getByRole('link', { name: 'Login didático', exact: true }).click();
   await expect(page).toHaveURL(/\/CODE\/login-demo\.html$/);
   await expect(page.getByText('Exercício sem servidor. Não use credenciais reais.')).toBeVisible();
+});
+
+test('the old entry retains a manual link to the lab without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(root + 'teste1.html');
+    await expect(page.getByRole('heading', { name: /mudaram de lugar/ })).toBeVisible();
+    await page.getByRole('link', { name: 'Abrir laboratório de HTML' }).click();
+    await expect(page).toHaveURL(/\/CODE\/$/);
+  } finally {
+    await context.close();
+  }
 });
 
 test('grade catches duplicate fragment IDs, missing destinations and unsupported heading order', async ({ page }) => {
