@@ -155,6 +155,19 @@ test('grade catches duplicate fragment IDs, missing destinations and unsupported
   await expect(page.locator('[data-check="levels"] strong')).toHaveText('Revise');
 });
 
+test('a fragment link stays inside the preview document and scrolls to its destination', async ({ page }) => {
+  await page.goto(exercise('navegacao'));
+  await markup(page).fill('<a href="#mapa">Ir ao mapa</a>' +
+    '<p>Linha de separação</p>'.repeat(32) + '<section id="mapa"><h2>Mapa</h2></section>');
+  await page.getByRole('button', { name: 'Atualizar prévia' }).click();
+  const sample = preview(page);
+  await sample.getByRole('link', { name: 'Ir ao mapa' }).click();
+  await expect(sample.locator('#mapa')).toBeInViewport();
+  await expect(sample.locator('html')).toHaveJSProperty('lang', 'pt-BR');
+  const inner = page.frames().find((frame) => frame.parentFrame() === page.mainFrame());
+  expect(inner.url()).toMatch(/^blob:.*#mapa$/);
+});
+
 test('field constraints can be explored in the preview without any form submission', async ({ page }) => {
   const lesson = lessonById('validacao');
   await page.goto(exercise(lesson.id));

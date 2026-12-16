@@ -18,6 +18,7 @@ const frame = document.createElement('iframe');
 frame.title = 'Prévia isolada: ' + lesson.title;
 frame.setAttribute('sandbox', '');
 frame.referrerPolicy = 'no-referrer';
+let previewUrl;
 let solved = notebook.get(lesson.id)?.solved ?? false;
 
 function storageNote(kept) {
@@ -38,7 +39,10 @@ function update({ check = false, announce = true } = {}) {
     return;
   }
   const fragment = readFragment(document, editor.value);
-  frame.srcdoc = previewDocument(fragment, document);
+  const nextUrl = URL.createObjectURL(new Blob([previewDocument(fragment, document)], { type: 'text/html;charset=utf-8' }));
+  frame.src = nextUrl;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = nextUrl;
   renderOutline(byId('outline'), outline(fragment));
   if (!check) {
     if (announce) status.textContent = 'Prévia atualizada.';
