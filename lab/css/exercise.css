@@ -1,0 +1,158 @@
+.exercise { container-type: inline-size; }
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .65rem;
+  padding-block: 1.1rem;
+  color: var(--dim);
+}
+.exercise-header {
+  display: grid;
+  justify-items: start;
+  gap: .72rem;
+  padding-block: 1.5rem 2rem;
+}
+.exercise-header h1 {
+  font-size: clamp(2.3rem, 7.2cqi, 6.6rem);
+  font-weight: 810;
+  letter-spacing: -.079em;
+}
+.exercise-header > p:not(.kicker) { color: var(--dim); font-size: clamp(1rem, 1.5cqi, 1.4rem); }
+.exercise-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: .65rem;
+}
+.pane {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  min-inline-size: 0;
+  padding: clamp(.75rem, 2vw, 1.55rem);
+  border: 1px solid var(--stroke);
+  border-radius: .6rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.pane h2 { font-size: clamp(1.25rem, 2.8cqi, 2.6rem); letter-spacing: -.035em; }
+.pane details {
+  min-inline-size: 0;
+  padding: .5em .65em;
+  border: 1px solid var(--stroke);
+  border-radius: .45rem;
+}
+.pane details summary { font-weight: 680; cursor: pointer; }
+.pane details p { margin-block-start: .45rem; color: var(--dim); }
+.criterion-list { margin: 0; padding-inline-start: 1.3em; }
+.criterion-list li { padding-block: .25em; }
+[data-result] {
+  display: inline-block;
+  margin-inline-start: .35em;
+  padding-inline: .25em;
+  color: var(--gold);
+}
+[data-result][data-pass="true"] { color: var(--lime); }
+.workbench, .solution { margin-block-start: .75rem; }
+.editor { display: grid; gap: .7rem; }
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.editor-main {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .4rem;
+  min-inline-size: 0;
+}
+.editor-main h3, .editor-main label { font-weight: 760; font-size: 1.08rem; }
+.editor-main textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 22rem;
+  padding: .7rem;
+  resize: vertical;
+  border: 1px solid #819b89;
+  border-radius: .4rem;
+  color: #ebfce9;
+  background: var(--bg);
+  font: 500 .9rem/1.55 var(--mono);
+  tab-size: 2;
+}
+.editor-main:has(#preview) { grid-template-rows: auto auto 1fr; }
+.editor-main iframe {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 22rem;
+  block-size: 100%;
+  border: 1px solid #819b89;
+  border-radius: .4rem;
+  background: #fff;
+  color-scheme: light;
+}
+.action-row, .lesson-nav { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.lesson-nav { margin-block-start: 1rem; justify-content: space-between; }
+.fallback { display: grid; gap: .45rem; }
+pre {
+  max-inline-size: 100%;
+  margin: .4rem 0 0;
+  padding: .7rem;
+  overflow: auto;
+  border: 1px solid var(--stroke);
+  border-radius: .45rem;
+  color: #e2f8dc;
+  background: var(--bg);
+  font: 500 .88rem/1.6 var(--mono);
+}
+.outline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  padding-block-start: .6rem;
+}
+.outline-grid section { padding: .5em; border: 1px solid var(--stroke); border-radius: .4rem; }
+.outline-grid ul { margin: .45em 0 0; padding-inline-start: 1.3em; }
+.outline-grid code { color: var(--lime); }
+.diff-options { margin-block: .6rem; }
+.diff-options label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45em;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.diff-options select {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border: 1px solid #819b89;
+  color: var(--text);
+  background: var(--bg);
+}
+.diff-row {
+  display: grid;
+  grid-template-columns: 13ch 1fr;
+  gap: .5em;
+  min-inline-size: max-content;
+  padding-inline: .45em;
+}
+.diff-add { background: #244533; color: #dbffd1; }
+.diff-remove { background: #48312c; color: #ffe7df; }
+.diff-gap { color: var(--dim); display: block; }
+dialog {
+  max-inline-size: min(32rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid #819b89;
+  border-radius: .55rem;
+  color: var(--text);
+  background: var(--surface);
+}
+dialog p { margin-block: .6em; }
+dialog::backdrop { background: #070e0bd6; }
+@media (max-width: 720px) {
+  .exercise-grid, .editor-grid, .outline-grid { grid-template-columns: minmax(0, 1fr); }
+  .exercise-header h1 { font-size: min(9.8cqi, 3.9rem); }
+}
