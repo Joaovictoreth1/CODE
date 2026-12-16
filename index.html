@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda HTML editando exemplos locais, explorando a prévia e verificando critérios na página.">
+  <meta name="theme-color" content="#0b1210">
+  <title>CODE — Laboratório de HTML</title>
+  <link rel="icon" href="./lab/code.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./lab/css/base.css">
+  <link rel="stylesheet" href="./lab/css/home.css">
+  <script type="module" src="./lab/js/home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="top shell">
+    <a class="logo" href="./" aria-label="CODE, início"><img src="./lab/code.svg" width="35" height="35" alt=""> CODE<span>.</span></a>
+    <nav aria-label="Principal">
+      <a href="./#trilhas">Oficinas</a>
+      <a href="./#metodo">Método</a>
+      <a href="./login-demo.html">Login didático</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <section class="intro shell" aria-labelledby="intro-title">
+      <div class="pitch">
+        <p class="kicker">Caderno aberto / edição 01</p>
+        <h1 id="intro-title">Marque.<br><em>Experimente.</em></h1>
+        <p>O navegador já sabe muito sobre uma página. Experimente HTML com exercícios locais e observe o que muda no conteúdo, na navegação e nos formulários.</p>
+        <a class="button primary" href="#trilhas">Escolher uma oficina <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="diagram" data-scene>
+        <div class="diagram-box"><img src="./lab/layers.svg" width="620" height="490" alt="" fetchpriority="high"></div>
+        <figcaption><span>FIG. 01</span> Documento · seção · elemento</figcaption>
+      </figure>
+      <p class="rail"><span>CODE / LAB</span><span>HTML SEMÂNTICO</span><span>18 OFICINAS</span></p>
+    </section>
+    <section class="workshops shell" id="trilhas" aria-labelledby="workshops-title">
+      <div class="section-head">
+        <div><p class="kicker">01 / Oficinas</p><h2 id="workshops-title">Aprenda fazendo<em>.</em></h2></div>
+        <p>Abra um exemplo inacabado. Edite o HTML, veja a prévia isolada e use as regras de cada exercício para conferir seu trabalho.</p>
+      </div>
+      <form class="filters" id="filter-form" role="search" aria-label="Oficinas" hidden>
+        <label>Buscar oficina <input type="search" name="q" maxlength="120" placeholder="Ex.: tabelas"></label>
+        <label>Assunto <select name="group"><option value="">Todos</option><option>Fundamentos</option><option>Navegação</option><option>Conteúdo</option><option>Formulários</option><option>Revisão</option></select></label>
+        <label>Progresso <select name="status"><option value="">Todos</option><option value="draft">Rascunhos</option><option value="solved">Verificadas</option></select></label>
+        <button class="button primary">Aplicar</button>
+      </form>
+      <p class="dim status" id="filter-status" role="status">18 oficinas</p>
+      <ul class="lesson-grid">
+        <li data-lesson="estrutura">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 01 <span>Fundamentos</span></p>
+            <h3><a href="./lessons/estrutura.html">Estrutura semântica</a></h3>
+            <p>Organize uma página de observações com regiões reconhecíveis.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="titulos">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 02 <span>Fundamentos</span></p>
+            <h3><a href="./lessons/titulos.html">Hierarquia de títulos</a></h3>
+            <p>Organize instruções por assunto, sem escolher títulos só pelo tamanho.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="listas">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 03 <span>Fundamentos</span></p>
+            <h3><a href="./lessons/listas.html">Listas e sequência</a></h3>
+            <p>Diferencie inventário de instruções que dependem de ordem.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="navegacao">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 04 <span>Navegação</span></p>
+            <h3><a href="./lessons/navegacao.html">Links e fragmentos</a></h3>
+            <p>Crie um índice de seções que funciona sem JavaScript.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="figuras">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 05 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/figuras.html">Imagens e legendas</a></h3>
+            <p>Dê contexto a uma figura sem depender só da imagem.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="contato">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 06 <span>Formulários</span></p>
+            <h3><a href="./lessons/contato.html">Campos com rótulos</a></h3>
+            <p>Associe textos a campos usando HTML nativo.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="opcoes">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 07 <span>Formulários</span></p>
+            <h3><a href="./lessons/opcoes.html">Grupo de opções</a></h3>
+            <p>Comunique o que um grupo de escolhas representa.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="tabelas">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 08 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/tabelas.html">Tabelas com cabeçalhos</a></h3>
+            <p>Relaciona os dados de uma tabela aos seus cabeçalhos.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="perguntas">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 09 <span>Navegação</span></p>
+            <h3><a href="./lessons/perguntas.html">Perguntas expansíveis</a></h3>
+            <p>Use um controle nativo para mostrar uma explicação sob demanda.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="texto">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 10 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/texto.html">Citações e ênfase</a></h3>
+            <p>Separe a fala citada da explicação de quem escreve.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="glossario">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 11 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/glossario.html">Listas de definição</a></h3>
+            <p>Dê termos e significados a um glossário local.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="seletor">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 12 <span>Formulários</span></p>
+            <h3><a href="./lessons/seletor.html">Seleção com grupos</a></h3>
+            <p>Organize alternativas em um menu sem duplicar campos.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="atribuicao">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 13 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/atribuicao.html">Tempo legível por máquina</a></h3>
+            <p>Mostre uma data legível sem perder seu valor estruturado.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="atalho">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 14 <span>Navegação</span></p>
+            <h3><a href="./lessons/atalho.html">Link de salto</a></h3>
+            <p>Ofereça um atalho para a região principal antes da navegação.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="unidades">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 15 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/unidades.html">Medidor versus progresso</a></h3>
+            <p>Escolha um elemento de acordo com o tipo de quantidade.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="validacao">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 16 <span>Formulários</span></p>
+            <h3><a href="./lessons/validacao.html">Restrições de campos</a></h3>
+            <p>Use limites nativos que o navegador pode verificar sem scripts.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="idioma">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 17 <span>Conteúdo</span></p>
+            <h3><a href="./lessons/idioma.html">Mudança de idioma</a></h3>
+            <p>Indique quando parte de uma frase está em outro idioma.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+        <li data-lesson="fragmento-final">
+          <article class="lesson-card">
+            <p class="kicker">LAB / 18 <span>Revisão</span></p>
+            <h3><a href="./lessons/fragmento-final.html">Página de oficina</a></h3>
+            <p>Combine estrutura, links, imagem, formulário e seções em um documento curto.</p>
+            <p class="badge" data-progress hidden></p>
+          </article>
+        </li>
+      </ul>
+    </section>
+    <section class="method shell" id="metodo" aria-labelledby="method-title">
+      <div class="section-head" data-reveal>
+        <div><p class="kicker">02 / Método</p><h2 id="method-title">Uma mudança por vez<em>.</em></h2></div>
+        <p>Os testes são um ponto de partida. Confira também se o sentido do texto, a leitura e os controles funcionam para quem usa o site.</p>
+      </div>
+      <ol class="method-grid">
+        <li><h3>Leia a tarefa</h3><p>Cada oficina descreve um objetivo observável. Veja o estado inicial e formule a menor mudança que resolve o problema.</p></li>
+        <li><h3>Teste na prévia</h3><p>Só o fragmento editado aparece na prévia. Scripts, estilos inseridos e destinos de rede não são executados.</p></li>
+        <li><h3>Confira e compare</h3><p>Os critérios apontam o que já está correto. Depois, revele uma solução comentada e experimente sua própria variação.</p></li>
+      </ol>
+      <p class="login-note">O <a href="./login-demo.html">login didático original</a> continua separado. Não autentica, não cria contas e não deve receber credenciais reais.</p>
+    </section>
+  </main>
+  <footer class="foot shell">
+    <a class="logo" href="./">CODE<span>.</span></a>
+    <p>Laboratório de HTML, sem conta ou servidor de dados.</p>
+    <a href="./#trilhas">Abrir oficinas</a>
+  </footer>
+</body>
+</html>
