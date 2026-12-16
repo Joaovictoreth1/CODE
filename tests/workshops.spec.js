@@ -204,6 +204,15 @@ test('explicit labels reject ambiguous IDs and still accept an implicitly labele
   await expect(associated).toHaveText('Atende');
 });
 
+test('a required selector must start with the empty option, not end with it', async ({ page }) => {
+  await page.goto(exercise('seletor'));
+  const source = lessonById('seletor').solution;
+  const placeholder = '    <option value="">Escolha uma atividade</option>\n';
+  await markup(page).fill(source.replace(placeholder, '').replace('  </select>', placeholder + '  </select>'));
+  await check(page);
+  await expect(page.locator('[data-check=empty] strong')).toHaveText('Revise');
+});
+
 test('field constraints can be explored in the preview without any form submission', async ({ page }) => {
   const lesson = lessonById('validacao');
   await page.goto(exercise(lesson.id));

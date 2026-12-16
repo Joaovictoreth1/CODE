@@ -330,7 +330,7 @@ export const LESSONS = [
       { id: 'control', rule: 'present', selector: "form select[required]", label: "Há um seletor obrigatório dentro do formulário." },
       { id: 'label', rule: 'label', selector: "form select", label: "O seletor tem rótulo." },
       { id: 'groups', rule: 'count', selector: "select optgroup[label]:not([label='']) > option", label: "As opções pertencem a grupos rotulados.", minimum: 4 },
-      { id: 'empty', rule: 'present', selector: "select > option[value='']", label: "Há uma opção inicial sem valor." },
+      { id: 'empty', rule: 'present', selector: "select[required] > option:first-child[value='']", label: "Há uma opção inicial sem valor." },
     ],
   },
   {
