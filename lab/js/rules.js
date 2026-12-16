@@ -30,8 +30,10 @@ const methods = {
     const fields = [...document.querySelectorAll(check.selector)];
     const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
     return fields.length > 0 && fields.every((field) => labels.some((label) =>
-      hasText(label) && label.control === field
-        && (!label.hasAttribute('for') || ids.indexOf(field.id) === ids.lastIndexOf(field.id)),
+      hasText(label) && (label.hasAttribute('for')
+        ? Boolean(field.id && field.labels !== null && label.htmlFor === field.id
+          && ids.indexOf(field.id) === ids.lastIndexOf(field.id))
+        : label.control === field),
     ));
   },
   fragments: (document, check) => {
