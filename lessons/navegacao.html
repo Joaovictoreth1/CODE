@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crie um índice de seções que funciona sem JavaScript.">
+  <meta name="theme-color" content="#0b1210">
+  <title>Links e fragmentos — CODE</title>
+  <link rel="icon" href="../lab/code.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../lab/css/base.css">
+  <link rel="stylesheet" href="../lab/css/exercise.css">
+  <script type="module" src="../lab/js/exercise.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="top shell">
+    <a class="logo" href="../" aria-label="CODE, início"><img src="../lab/code.svg" width="35" height="35" alt=""> CODE<span>.</span></a>
+    <nav aria-label="Principal">
+      <a href="../#trilhas">Oficinas</a>
+      <a href="../#metodo">Método</a>
+      <a href="../login-demo.html">Login didático</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="exercise shell" data-lesson-id="navegacao">
+      <nav class="crumbs" aria-label="Localização"><a href="../#trilhas">Oficinas</a><span aria-hidden="true">/</span><span aria-current="page">Links e fragmentos</span></nav>
+      <header class="exercise-header">
+        <p class="kicker">LAB / 04 de 18 · Navegação</p>
+        <h1>Links e fragmentos<em>.</em></h1>
+        <p>Crie um índice de seções que funciona sem JavaScript.</p>
+        <a class="button primary" href="#bancada">Ir para a bancada</a>
+      </header>
+      <div class="exercise-grid">
+        <section class="pane exercise-brief" aria-labelledby="brief-title">
+          <p class="kicker">01 / Enunciado</p>
+          <h2 id="brief-title">O que você vai mudar</h2>
+          <p>Inclua dois links internos dentro de nav, com destinos diferentes para horários e mapa. Dê nomes claros aos links e use ids únicos.</p>
+          <details><summary>Pista</summary><p>O # fica no href, não no id. Experimente Tab e Enter na prévia.</p></details>
+          <details><summary>Por que isso importa?</summary><p>O texto do link deve esclarecer para onde ele leva. O fragmento depois de # deve corresponder exatamente ao id do destino; cada id precisa ser único.</p></details>
+        </section>
+        <section class="pane exercise-criteria" aria-labelledby="criteria-title">
+          <p class="kicker">02 / Critérios</p>
+          <h2 id="criteria-title">O que o teste verifica</h2>
+          <ol class="criterion-list">
+            <li data-check="links"><span>A navegação tem pelo menos dois links internos.</span><strong data-result hidden></strong></li>
+            <li data-check="targets"><span>Os links do índice chegam a pelo menos dois destinos distintos.</span><strong data-result hidden></strong></li>
+            <li data-check="ids"><span>Os ids não estão vazios ou repetidos.</span><strong data-result hidden></strong></li>
+          </ol>
+          <p class="dim">O resultado vale para estas regras, não como certificação de HTML ou acessibilidade.</p>
+        </section>
+      </div>
+      <div class="pane workbench" id="bancada">
+        <p class="kicker">03 / Bancada</p>
+        <h2>Edite, visualize e confira</h2>
+        <noscript><p>Ative JavaScript para editar com prévia. O código inicial e uma solução continuam disponíveis nesta página.</p></noscript>
+        <section class="fallback" id="initial-source" aria-labelledby="initial-title">
+          <h3 id="initial-title">Código inicial</h3>
+          <pre><code>&lt;nav&gt;
+  &lt;a&gt;Veja aqui&lt;/a&gt;
+  &lt;a&gt;Mais&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section&gt;
+  &lt;h2&gt;Horários&lt;/h2&gt;
+  &lt;p&gt;O encontro começa às nove.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+  &lt;h2&gt;Mapa&lt;/h2&gt;
+  &lt;p&gt;Use o portão principal como referência.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        </section>
+        <div class="editor" id="editor" hidden>
+          <div class="editor-grid">
+            <div class="editor-main">
+              <label for="markup">Fragmento HTML</label>
+              <textarea name="markup" id="markup" maxlength="12000" spellcheck="false" autocapitalize="off" aria-describedby="editor-hint"></textarea>
+              <p class="dim" id="editor-hint">Escreva só o conteúdo que iria dentro de body. Ctrl+Enter ou ⌘+Enter atualiza a prévia.</p>
+            </div>
+            <div class="editor-main">
+              <h3>Prévia isolada</h3>
+              <p class="dim">Imagens usam uma ilustração de exemplo. Formulários não são enviados.</p>
+              <div id="preview"></div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="button" id="render" type="button">Atualizar prévia</button>
+            <button class="button primary" id="grade" type="button">Conferir regras</button>
+            <button class="button" id="copy" type="button" hidden>Copiar HTML</button>
+            <button class="button" id="download" type="button">Baixar HTML</button>
+            <button class="button" id="reset" type="button">Restaurar início</button>
+          </div>
+          <p class="status" role="status" id="editor-status"></p>
+          <p class="dim" id="draft-status">Os rascunhos ficam neste navegador.</p>
+          <details id="outline" class="outline">
+            <summary>Estrutura detectada no fragmento</summary>
+            <div class="outline-grid">
+              <section data-outline="headings"><h3>Títulos <span data-total></span></h3><p>Nenhum título.</p><ul></ul></section>
+              <section data-outline="landmarks"><h3>Regiões <span data-total></span></h3><p>Nenhuma região listada.</p><ul></ul></section>
+              <section data-outline="controls"><h3>Controles <span data-total></span></h3><p>Nenhum controle.</p><ul></ul></section>
+            </div>
+          </details>
+          <details id="diff">
+            <summary>Comparar alterações por linha</summary>
+            <div class="action-row diff-options">
+              <label>Base de comparação <select><option value="initial">Código inicial</option><option value="solution">Código de referência</option></select></label>
+              <label><input type="checkbox" checked> Mostrar só mudanças e contexto</label>
+              <button type="button" class="button">Atualizar comparação</button>
+            </div>
+            <p role="status" data-diff-status></p>
+            <pre tabindex="0" aria-label="Linhas da comparação"><code></code></pre>
+          </details>
+          <dialog id="restore-dialog" aria-labelledby="restore-title">
+            <h3 id="restore-title">Restaurar o código inicial?</h3>
+            <p>O rascunho e a verificação desta oficina serão apagados.</p>
+            <form method="dialog" class="action-row">
+              <button class="button" value="cancel" autofocus>Cancelar</button>
+              <button class="button primary" value="restore">Restaurar</button>
+            </form>
+          </dialog>
+        </div>
+      </div>
+      <section class="pane solution" aria-labelledby="solution-title">
+        <p class="kicker">04 / Leitura</p>
+        <h2 id="solution-title">Uma forma de resolver</h2>
+        <details>
+          <summary>Revelar código de referência</summary>
+          <p>Compare a estrutura do seu fragmento com esta opção. Não é a única resposta possível.</p>
+          <pre><code>&lt;nav aria-label=&quot;Nesta página&quot;&gt;
+  &lt;a href=&quot;#horarios&quot;&gt;Horários&lt;/a&gt;
+  &lt;a href=&quot;#mapa&quot;&gt;Mapa&lt;/a&gt;
+&lt;/nav&gt;
+&lt;section id=&quot;horarios&quot;&gt;
+  &lt;h2&gt;Horários&lt;/h2&gt;
+  &lt;p&gt;O encontro começa às nove.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id=&quot;mapa&quot;&gt;
+  &lt;h2&gt;Mapa&lt;/h2&gt;
+  &lt;p&gt;Use o portão principal como referência.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        </details>
+      </section>
+      <nav class="lesson-nav" aria-label="Outras oficinas">
+        <a class="button" href="./listas.html">Anterior: Listas e sequência</a>
+        <a class="button" href="./figuras.html">Próxima: Imagens e legendas</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="foot shell">
+    <a class="logo" href="../">CODE<span>.</span></a>
+    <p>Laboratório de HTML, sem conta ou servidor de dados.</p>
+    <a href="../#trilhas">Abrir oficinas</a>
+  </footer>
+</body>
+</html>

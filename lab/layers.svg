@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="490" viewBox="0 0 620 490">
+  <defs>
+    <pattern id="graph" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#699e87" stroke-opacity=".19"/></pattern>
+    <radialGradient id="fog"><stop stop-color="#426b42" stop-opacity=".6"/><stop offset="1" stop-color="#0b1210" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="310" cy="245" rx="309" ry="230" fill="url(#fog)"/>
+  <path d="M15 25h590v435H15z" fill="url(#graph)"/>
+  <path d="m97 278 92-149 349 48-104 164z" fill="#162d24" stroke="#74a283"/>
+  <path d="m97 258 92-149 349 48-104 164z" fill="#224636" stroke="#9ec395"/>
+  <path d="m97 238 92-149 349 48-104 164z" fill="#315843" stroke="#bdf6a2" stroke-width="2"/>
+  <path d="m161 217 63-98 237 35-72 113z" fill="none" stroke="#caf4bf" stroke-dasharray="4 6"/>
+  <path d="m225 209 35-55 137 21-39 60z" fill="#182d25" stroke="#c8f5b5"/>
+  <path d="m272 173-15 12 10 13m75-14 10 13-15 11m-17-28-19 27" fill="none" stroke="#d4ffc8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M50 343h518M50 366h518M50 389h518M50 412h518" stroke="#6d9c82" stroke-opacity=".23"/>
+  <path d="M34 66V44h22m508 0h22v22m0 352v22h-22m-508 0H34v-22" fill="none" stroke="#99c8a2"/>
+</svg>
